@@ -1,0 +1,103 @@
+/* ==========================================================================
+   Design Tokens — Radhe Radhe Shopping Mall
+   Central source of truth for palette, typography, spacing, layout & motion.
+   Deep dark-brown luxury retail palette matched with the brand logo and hero.
+   ========================================================================== */
+
+:root {
+  /* Brand Color Palette — Royal Reference Brown (#511D00), Champagne Beige & Warm Ivory */
+  --color-primary: #511d00; /* Primary reference brown */
+  --color-primary-deep: #511d00; /* Top bar / footer / primary surfaces */
+  --color-primary-soft: #6d2a04; /* Warm hover state */
+  --color-secondary: #c8ad8a; /* Secondary champagne beige */
+  --color-gold-accent: #b89158; /* Warm antique gold hairline accent */
+  --color-light-beige: #f5ebdd; /* Light warm ivory-beige */
+  --color-white: #ffffff; /* Pure white */
+  --color-text-dark: #2e1203; /* Harmonized deep brown body text */
+
+  /* Semantic Surface & Text Tokens */
+  --color-surface-default: var(--color-white);
+  --color-surface-warm: var(--color-light-beige);
+  --color-surface-brand: var(--color-primary-deep);
+  --color-surface-header: rgba(255, 255, 255, 0.97);
+
+  --color-text-primary: var(--color-text-dark);
+  --color-text-secondary: rgba(46, 18, 3, 0.78);
+  --color-text-muted: rgba(46, 18, 3, 0.6);
+  --color-text-inverse: var(--color-white);
+  --color-text-inverse-muted: rgba(245, 235, 221, 0.86);
+
+  --color-border-subtle: rgba(81, 29, 0, 0.14);
+  --color-border-beige: rgba(200, 173, 138, 0.65);
+  --color-border-inverse: rgba(200, 173, 138, 0.34);
+
+  /* Typography */
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    sans-serif;
+
+  /* Fluid Type Scale */
+  --text-xs: 0.75rem; /* 12px */
+  --text-sm: 0.875rem; /* 14px */
+  --text-base: 1rem; /* 16px */
+  --text-lg: 1.125rem; /* 18px */
+  --text-xl: clamp(1.25rem, 1.15rem + 0.4vw, 1.5rem);
+  --text-2xl: clamp(1.75rem, 1.5rem + 1vw, 2.5rem);
+  --text-3xl: clamp(2.15rem, 1.7rem + 2vw, 3.25rem);
+  --text-display: clamp(2.45rem, 1.65rem + 3.2vw, 4.5rem);
+
+  /* Letter Spacing */
+  --tracking-tight: -0.015em;
+  --tracking-normal: 0em;
+  --tracking-wide: 0.08em;
+  --tracking-wider: 0.16em;
+  --tracking-widest: 0.24em;
+
+  /* Line Heights */
+  --leading-tight: 1.06;
+  --leading-snug: 1.24;
+  --leading-normal: 1.6;
+  --leading-relaxed: 1.75;
+
+  /* Spacing Scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+  --space-section: clamp(4.5rem, 8vw, 7rem);
+
+  /* Layout */
+  --container-max: 75rem; /* 1200px */
+  --container-padding: clamp(1.25rem, 4vw, 2.5rem);
+  --topbar-height: 2.35rem;
+  --header-height: 5.25rem;
+
+  /* Borders & Radii */
+  --radius-none: 0px;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+
+  /* Motion */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 180ms;
+  --duration-normal: 280ms;
+  --duration-slow: 420ms;
+
+  /* Elevation (used sparingly for crisp depth on editorial cards) */
+  --shadow-card: 0 18px 45px rgba(81, 29, 0, 0.08);
+
+  /* Z-index Layers (ready for future modals, cart drawers, search overlays) */
+  --z-base: 0;
+  --z-header: 100;
+  --z-mobile-menu: 110;
+  --z-overlay: 200;
+  --z-modal: 300;
+}

@@ -1,0 +1,101 @@
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--color-text-primary);
+  transition: opacity var(--duration-fast) var(--ease-editorial);
+}
+
+.brand-logo:hover {
+  opacity: 0.9;
+}
+
+.brand-logo--light {
+  color: var(--color-white);
+}
+
+/* Transparent logo wrapper — no background box in header or footer */
+.brand-logo__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: transparent;
+  border: none;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.brand-logo__image {
+  height: 3.35rem;
+  width: auto;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: drop-shadow(0 1px 2px rgba(81, 29, 0, 0.24));
+}
+
+.brand-logo--light .brand-logo__image {
+  height: 4.5rem;
+  filter: none;
+}
+
+.brand-logo__mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  flex-shrink: 0;
+  border: 1px solid var(--color-secondary);
+  background-color: var(--color-primary-deep);
+  color: var(--color-light-beige);
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1;
+}
+
+.brand-logo__text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.brand-logo__name {
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 1rem + 0.5vw, 1.5rem);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.05;
+  white-space: nowrap;
+  color: var(--color-primary-deep);
+}
+
+.brand-logo--light .brand-logo__name {
+  color: var(--color-white);
+}
+
+.brand-logo__sub {
+  font-family: var(--font-sans);
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-gold-accent);
+  white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+  .brand-logo__image {
+    height: 2.75rem;
+  }
+
+  .brand-logo__name {
+    font-size: 1.05rem;
+    white-space: normal;
+  }
+
+  .brand-logo__sub {
+    display: none;
+  }
+}

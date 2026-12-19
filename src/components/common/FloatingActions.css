@@ -1,0 +1,79 @@
+.floating-actions {
+  position: fixed;
+  right: max(1.25rem, env(safe-area-inset-right));
+  bottom: max(1.25rem, env(safe-area-inset-bottom));
+  z-index: var(--z-overlay);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  contain: layout style;
+}
+
+.floating-actions__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.125rem;
+  height: 3.125rem;
+  border-radius: 50%;
+  box-shadow: 0 8px 24px rgba(81, 29, 0, 0.22);
+  transition: transform var(--duration-normal) var(--ease-editorial),
+    box-shadow var(--duration-normal) var(--ease-editorial),
+    background-color var(--duration-fast) var(--ease-editorial),
+    opacity var(--duration-normal) var(--ease-editorial);
+}
+
+.floating-actions__btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(81, 29, 0, 0.28);
+}
+
+.floating-actions__btn:active {
+  transform: translateY(0);
+}
+
+/* Tap to top button — brand deep dark brown with antique-gold hairline */
+.floating-actions__btn--top {
+  background-color: var(--color-primary-deep);
+  color: var(--color-white);
+  border: 1px solid rgba(200, 173, 138, 0.45);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px);
+}
+
+.floating-actions__btn--top.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.floating-actions__btn--top.is-visible:hover {
+  background-color: var(--color-primary-soft);
+  transform: translateY(-2px);
+}
+
+/* WhatsApp button — signature green for instant recognition */
+.floating-actions__btn--whatsapp {
+  background-color: #25d366;
+  color: var(--color-white);
+}
+
+.floating-actions__btn--whatsapp:hover,
+.floating-actions__btn--whatsapp:focus-visible {
+  background-color: #1fb857;
+}
+
+@media (max-width: 480px) {
+  .floating-actions {
+    right: max(1rem, env(safe-area-inset-right));
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    gap: 0.625rem;
+  }
+
+  .floating-actions__btn {
+    width: 2.875rem;
+    height: 2.875rem;
+  }
+}

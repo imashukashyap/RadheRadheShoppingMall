@@ -1,0 +1,180 @@
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: clamp(32rem, calc(100svh - var(--topbar-height) - var(--header-height)), 49rem);
+  padding-block: clamp(3rem, 7vw, 5rem);
+  background-color: var(--color-surface-warm);
+  overflow: hidden;
+  border-bottom: 1px solid var(--color-border-beige);
+}
+
+/* Full-bleed symmetrical palace archway backdrop */
+.hero__media {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-base);
+}
+
+.hero__media-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+}
+
+/* Soft ivory center cushion ensures crystal-clear contrast across all viewports */
+.hero__media-scrim {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 46% 62% at 50% 48%,
+    rgba(255, 250, 242, 0.72) 0%,
+    rgba(245, 235, 221, 0.25) 65%,
+    rgba(81, 29, 0, 0.14) 100%
+  );
+}
+
+@media (max-width: 767px) {
+  .hero__media-scrim {
+    background: radial-gradient(
+      ellipse 85% 75% at 50% 50%,
+      rgba(255, 250, 242, 0.86) 0%,
+      rgba(245, 235, 221, 0.62) 68%,
+      rgba(81, 29, 0, 0.28) 100%
+    );
+  }
+}
+
+.hero__container {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.hero__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 42rem;
+  padding-inline: var(--space-4);
+}
+
+.hero__ornament {
+  color: var(--color-gold-accent);
+  margin-bottom: var(--space-4);
+}
+
+.hero__eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+
+.hero__title {
+  margin-top: var(--space-5);
+  font-family: var(--font-display);
+  font-size: var(--text-display);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.01em;
+  color: var(--color-primary-deep);
+}
+
+.hero__title-accent {
+  display: block;
+  font-weight: 500;
+  font-style: italic;
+  font-size: 0.92em;
+  color: var(--color-primary);
+  margin-top: 0.08em;
+}
+
+.hero__divider {
+  margin-block: var(--space-6);
+}
+
+.hero__highlights {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem 0.75rem;
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-text-primary);
+}
+
+.hero__highlight-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  white-space: nowrap;
+}
+
+.hero__highlight-item:not(:last-child)::after {
+  content: '';
+  display: inline-block;
+  width: 1px;
+  height: 0.75rem;
+  background-color: var(--color-gold-accent);
+}
+
+@media (max-width: 520px) {
+  .hero__highlights {
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .hero__highlight-item:not(:last-child)::after {
+    display: none;
+  }
+}
+
+.hero__actions {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--space-10);
+}
+
+.hero__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: clamp(14rem, 24vw, 17rem);
+  padding: 1.15rem 3.25rem;
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  border: 1px solid var(--color-primary);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  box-shadow: 0 10px 28px rgba(81, 29, 0, 0.24);
+  transition: background-color var(--duration-normal) var(--ease-editorial),
+    border-color var(--duration-normal) var(--ease-editorial),
+    box-shadow var(--duration-normal) var(--ease-editorial),
+    transform var(--duration-fast) var(--ease-editorial);
+}
+
+.hero__cta:hover,
+.hero__cta:focus-visible {
+  background-color: var(--color-primary-soft);
+  border-color: var(--color-gold-accent);
+  box-shadow: 0 14px 34px rgba(81, 29, 0, 0.32);
+  transform: translateY(-2px);
+}
+
+.hero__cta:active {
+  transform: translateY(0);
+}

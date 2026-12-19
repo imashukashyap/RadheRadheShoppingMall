@@ -1,0 +1,243 @@
+/* Deep dark-brown utility top bar (inspired by luxury Indian retail houses) */
+.header-topbar {
+  background-color: var(--color-primary-deep);
+  color: var(--color-light-beige);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  border-bottom: 1px solid rgba(200, 173, 138, 0.2);
+}
+
+.header-topbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: var(--topbar-height);
+  padding-block: 0.4rem;
+}
+
+.header-topbar__center {
+  display: none;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.68rem;
+  color: var(--color-secondary);
+}
+
+.header-topbar__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--color-light-beige);
+  transition: color var(--duration-fast) var(--ease-editorial);
+  white-space: nowrap;
+}
+
+.header-topbar__right {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.header-topbar__sep {
+  color: rgba(200, 173, 138, 0.4);
+  font-size: 0.7rem;
+}
+
+.header-topbar__link:hover,
+.header-topbar__link:focus-visible {
+  color: var(--color-secondary);
+}
+
+@media (max-width: 560px) {
+  .header-topbar__email,
+  .header-topbar__sep,
+  .header-topbar__social {
+    display: none;
+  }
+
+  .header-topbar__inner {
+    justify-content: center;
+  }
+}
+
+@media (min-width: 900px) {
+  .header-topbar__center {
+    display: block;
+  }
+}
+
+/* Main sticky navigation header (solid background avoids GPU blur jank on scroll) */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+  height: var(--header-height);
+  background-color: var(--color-white);
+  border-bottom: 1px solid var(--color-border-beige);
+  contain: layout style;
+  transition: box-shadow var(--duration-normal) var(--ease-editorial),
+    border-color var(--duration-normal) var(--ease-editorial);
+}
+
+.site-header--scrolled {
+  border-bottom-color: var(--color-gold-accent);
+  box-shadow: 0 8px 30px rgba(81, 29, 0, 0.08);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  height: 100%;
+}
+
+.site-header__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+@media (min-width: 768px) {
+  .site-header__actions {
+    gap: var(--space-6);
+  }
+}
+
+/* Search button (top-right corner) */
+.site-header__search {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  color: var(--color-primary);
+  border: 1px solid var(--color-border-beige);
+  background-color: transparent;
+  transition: background-color var(--duration-fast) var(--ease-editorial),
+    border-color var(--duration-fast) var(--ease-editorial),
+    color var(--duration-fast) var(--ease-editorial);
+}
+
+.site-header__search:hover,
+.site-header__search:focus-visible,
+.site-header__search.is-active {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-white);
+}
+
+/* Desktop Navigation */
+.site-nav {
+  display: none;
+}
+
+.site-nav__list {
+  display: flex;
+  align-items: center;
+  gap: var(--space-10);
+}
+
+.site-nav__link {
+  position: relative;
+  display: inline-block;
+  padding-block: var(--space-2);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color: var(--color-text-primary);
+  transition: color var(--duration-fast) var(--ease-editorial);
+}
+
+.site-nav__link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1.5px;
+  background-color: var(--color-primary-deep);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform var(--duration-normal) var(--ease-editorial);
+}
+
+.site-nav__link:hover,
+.site-nav__link:focus-visible {
+  color: var(--color-primary-deep);
+}
+
+.site-nav__link:hover::after,
+.site-nav__link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* Mobile Menu Toggle */
+.site-header__toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  color: var(--color-primary-deep);
+  border: 1px solid var(--color-border-beige);
+  transition: background-color var(--duration-fast) var(--ease-editorial),
+    color var(--duration-fast) var(--ease-editorial);
+}
+
+.site-header__toggle:hover {
+  background-color: var(--color-light-beige);
+}
+
+/* Mobile Navigation Drawer */
+.mobile-nav {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: var(--z-mobile-menu);
+  background-color: var(--color-white);
+  border-bottom: 2px solid var(--color-primary-deep);
+  box-shadow: 0 18px 40px rgba(81, 29, 0, 0.14);
+  padding: var(--space-4) var(--container-padding) var(--space-6);
+}
+
+.mobile-nav__list {
+  display: flex;
+  flex-direction: column;
+}
+
+.mobile-nav__item + .mobile-nav__item {
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+.mobile-nav__link {
+  display: block;
+  padding-block: var(--space-4);
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  color: var(--color-primary-deep);
+  transition: color var(--duration-fast) var(--ease-editorial),
+    padding-left var(--duration-normal) var(--ease-editorial);
+}
+
+.mobile-nav__link:hover,
+.mobile-nav__link:focus-visible {
+  color: var(--color-gold-accent);
+  padding-left: var(--space-2);
+}
+
+@media (min-width: 768px) {
+  .site-nav {
+    display: block;
+  }
+
+  .site-header__toggle,
+  .mobile-nav {
+    display: none;
+  }
+}
